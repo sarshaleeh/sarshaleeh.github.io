@@ -154,8 +154,8 @@ section.sec{padding:90px 0}
 .player em{position:absolute;bottom:16px;inset-inline-start:18px;font-style:normal;font-size:13px;color:#C9B8C4}
 
 /* التوفر */
-.av{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:40px;align-items:start}
-@media(max-width:960px){.av{grid-template-columns:minmax(0,1fr)}}
+div.avwrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:40px;align-items:start}
+@media(max-width:960px){div.avwrap{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
 .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .calhead .m{font-family:var(--display);font-size:24px;font-weight:600;text-align:center}
@@ -170,6 +170,8 @@ section.sec{padding:90px 0}
 .day.av:hover{border-color:var(--ok);transform:translateY(-1px)}
 .day.bk{background:var(--bad-bg);color:#8E3A2B;cursor:not-allowed}.day.bk i{background:var(--bad)}
 .day.bk span{text-decoration:line-through;text-decoration-thickness:1px}
+.day em{font-style:normal;font-size:10.5px;line-height:1;margin-top:3px;font-weight:600}
+.day.av.eidd:not(.sel){background:#F3DDF0;color:#86267B;border-color:#D4158C}:root[data-theme=dark] .day.av.eidd:not(.sel){background:#4A1F45;color:#F5C6E4}
 .day.past{background:var(--soft);color:var(--muted);opacity:.55;cursor:default}.day.past i{display:none}
 .day.today{box-shadow:0 0 0 2px var(--lotus) inset}
 .day.sel{background:var(--grad);color:#fff;border-color:transparent}.day.sel i{background:#fff}
@@ -379,7 +381,7 @@ footer p{margin:4px 0;font-size:14px}
     <div class="panel eid">
       <h3>أسعار أيام العيد</h3>
       <div class="eidrow"><div><small>اليوم الأول</small><b>5000<svg class="rs" viewBox="14 -710 502 796" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M506.34765625,-372.55859375L506.34765625,-298.828125 387.20703125,-273.4375 387.20703125,-171.875 506.34765625,-197.265625 506.34765625,-123.53515625 322.75390625,-83.984375 322.75390625,-259.765625 248.53515625,-243.65234375 248.53515625,-126.953125C248.53515625,-123.046875 247.965484619141,-119.46614074707 246.826171875,-116.2109375 245.68684387207,-112.955718994141 243.97785949707,-109.374992370605 241.69921875,-105.46875L213.37890625,-54.6875C209.798156738281,-48.1770820617676 205.159484863281,-43.2942695617676 199.462890625,-40.0390625 193.766265869141,-36.7838516235352 187.82551574707,-34.5052070617676 181.640625,-33.203125L24.4140625,0 24.4140625,-73.73046875 184.08203125,-106.93359375 184.08203125,-229.98046875 56.640625,-202.63671875 56.640625,-276.3671875 184.08203125,-303.22265625 184.08203125,-700.1953125 249.51171875,-700.1953125 249.0234375,-317.3828125 322.75390625,-333.0078125 322.75390625,-667.96875 387.20703125,-667.96875 387.20703125,-347.16796875z M506.34765625,-36.62109375L506.34765625,37.109375 322.75390625,76.171875 322.75390625,2.44140625z"/></svg></b></div><div><small>اليوم الثاني</small><b>4000<svg class="rs" viewBox="14 -710 502 796" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M506.34765625,-372.55859375L506.34765625,-298.828125 387.20703125,-273.4375 387.20703125,-171.875 506.34765625,-197.265625 506.34765625,-123.53515625 322.75390625,-83.984375 322.75390625,-259.765625 248.53515625,-243.65234375 248.53515625,-126.953125C248.53515625,-123.046875 247.965484619141,-119.46614074707 246.826171875,-116.2109375 245.68684387207,-112.955718994141 243.97785949707,-109.374992370605 241.69921875,-105.46875L213.37890625,-54.6875C209.798156738281,-48.1770820617676 205.159484863281,-43.2942695617676 199.462890625,-40.0390625 193.766265869141,-36.7838516235352 187.82551574707,-34.5052070617676 181.640625,-33.203125L24.4140625,0 24.4140625,-73.73046875 184.08203125,-106.93359375 184.08203125,-229.98046875 56.640625,-202.63671875 56.640625,-276.3671875 184.08203125,-303.22265625 184.08203125,-700.1953125 249.51171875,-700.1953125 249.0234375,-317.3828125 322.75390625,-333.0078125 322.75390625,-667.96875 387.20703125,-667.96875 387.20703125,-347.16796875z M506.34765625,-36.62109375L506.34765625,37.109375 322.75390625,76.171875 322.75390625,2.44140625z"/></svg></b></div><div><small>اليوم الثالث</small><b>3500<svg class="rs" viewBox="14 -710 502 796" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M506.34765625,-372.55859375L506.34765625,-298.828125 387.20703125,-273.4375 387.20703125,-171.875 506.34765625,-197.265625 506.34765625,-123.53515625 322.75390625,-83.984375 322.75390625,-259.765625 248.53515625,-243.65234375 248.53515625,-126.953125C248.53515625,-123.046875 247.965484619141,-119.46614074707 246.826171875,-116.2109375 245.68684387207,-112.955718994141 243.97785949707,-109.374992370605 241.69921875,-105.46875L213.37890625,-54.6875C209.798156738281,-48.1770820617676 205.159484863281,-43.2942695617676 199.462890625,-40.0390625 193.766265869141,-36.7838516235352 187.82551574707,-34.5052070617676 181.640625,-33.203125L24.4140625,0 24.4140625,-73.73046875 184.08203125,-106.93359375 184.08203125,-229.98046875 56.640625,-202.63671875 56.640625,-276.3671875 184.08203125,-303.22265625 184.08203125,-700.1953125 249.51171875,-700.1953125 249.0234375,-317.3828125 322.75390625,-333.0078125 322.75390625,-667.96875 387.20703125,-667.96875 387.20703125,-347.16796875z M506.34765625,-36.62109375L506.34765625,37.109375 322.75390625,76.171875 322.75390625,2.44140625z"/></svg></b></div><div><small>اليوم الرابع</small><b>3000<svg class="rs" viewBox="14 -710 502 796" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M506.34765625,-372.55859375L506.34765625,-298.828125 387.20703125,-273.4375 387.20703125,-171.875 506.34765625,-197.265625 506.34765625,-123.53515625 322.75390625,-83.984375 322.75390625,-259.765625 248.53515625,-243.65234375 248.53515625,-126.953125C248.53515625,-123.046875 247.965484619141,-119.46614074707 246.826171875,-116.2109375 245.68684387207,-112.955718994141 243.97785949707,-109.374992370605 241.69921875,-105.46875L213.37890625,-54.6875C209.798156738281,-48.1770820617676 205.159484863281,-43.2942695617676 199.462890625,-40.0390625 193.766265869141,-36.7838516235352 187.82551574707,-34.5052070617676 181.640625,-33.203125L24.4140625,0 24.4140625,-73.73046875 184.08203125,-106.93359375 184.08203125,-229.98046875 56.640625,-202.63671875 56.640625,-276.3671875 184.08203125,-303.22265625 184.08203125,-700.1953125 249.51171875,-700.1953125 249.0234375,-317.3828125 322.75390625,-333.0078125 322.75390625,-667.96875 387.20703125,-667.96875 387.20703125,-347.16796875z M506.34765625,-36.62109375L506.34765625,37.109375 322.75390625,76.171875 322.75390625,2.44140625z"/></svg></b></div><div><small>اليوم الخامس</small><b>2000<svg class="rs" viewBox="14 -710 502 796" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M506.34765625,-372.55859375L506.34765625,-298.828125 387.20703125,-273.4375 387.20703125,-171.875 506.34765625,-197.265625 506.34765625,-123.53515625 322.75390625,-83.984375 322.75390625,-259.765625 248.53515625,-243.65234375 248.53515625,-126.953125C248.53515625,-123.046875 247.965484619141,-119.46614074707 246.826171875,-116.2109375 245.68684387207,-112.955718994141 243.97785949707,-109.374992370605 241.69921875,-105.46875L213.37890625,-54.6875C209.798156738281,-48.1770820617676 205.159484863281,-43.2942695617676 199.462890625,-40.0390625 193.766265869141,-36.7838516235352 187.82551574707,-34.5052070617676 181.640625,-33.203125L24.4140625,0 24.4140625,-73.73046875 184.08203125,-106.93359375 184.08203125,-229.98046875 56.640625,-202.63671875 56.640625,-276.3671875 184.08203125,-303.22265625 184.08203125,-700.1953125 249.51171875,-700.1953125 249.0234375,-317.3828125 322.75390625,-333.0078125 322.75390625,-667.96875 387.20703125,-667.96875 387.20703125,-347.16796875z M506.34765625,-36.62109375L506.34765625,37.109375 322.75390625,76.171875 322.75390625,2.44140625z"/></svg></b></div></div>
-      <p class="sub">تُحسب أيام العيد من أول يوم حسب الإعلان الرسمي.</p>
+      <p class="sub">الأسعار لعيدي الفطر والأضحى. أيام العيد مميزة في التقويم بتواريخ متوقعة، وتُعتمد حسب الإعلان الرسمي.</p>
     </div>
   </div>
 </section>
@@ -389,7 +391,7 @@ footer p{margin:4px 0;font-size:14px}
     <span class="kicker">الأيام المتاحة</span>
     <h2>اختر يومك واطلب الحجز</h2>
     <p class="lead">الأيام تتحدث تلقائياً من جدول الحجوزات. اختر يوم الدخول، ولحجز أكثر من يوم اضغط على آخر يوم.</p>
-    <div class="av">
+    <div class="avwrap">
       <div class="panel">
         <p class="status" id="status">محدّث تلقائياً</p>
         <div class="calhead">
@@ -402,6 +404,7 @@ footer p{margin:4px 0;font-size:14px}
         <div class="legend">
           <span><b style="background:var(--ok-bg);border:1px solid var(--ok)"></b>متاح</span>
           <span><b style="background:var(--bad-bg);border:1px solid var(--bad)"></b>محجوز</span>
+          <span><b style="background:#F3DDF0;border:1px solid #D4158C"></b>أيام العيد</span>
           <span><b style="border:2px solid var(--lotus)"></b>اليوم</span>
           <span><b style="background:var(--soft)"></b>أيام سابقة</span>
           <span><b style="background:var(--grad)"></b>اختيارك</span>
@@ -600,22 +603,28 @@ let from=null,to=null;
 $('dows').innerHTML=DOWS.map(d=>`<div class="dow">${d.replace('ال','')}</div>`).join('');
 const st=k=>k<today?'past':booked.has(k)?'bk':'av';
 const hijri=(y,m)=>{try{const f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'long',year:'numeric'});const a=f.format(new Date(Date.UTC(y,m,1))),b=f.format(new Date(Date.UTC(y,m+1,0)));return a===b?a:a.replace(/\s*\d+\s*هـ?$/,'').trim()+' – '+b}catch(e){return ''}};
+/* أيام العيد: عدّل تاريخ أول يوم بعد الإعلان الرسمي، واجعل sure:true */
+const EIDS=[{n:'الفطر',d:'2027-03-09',sure:false},{n:'الأضحى',d:'2027-05-16',sure:false}];
+const EPR=[5000,4000,3500,3000,2000],EDN=['أول','ثاني','ثالث','رابع','خامس'];
+const EDAY={};EIDS.forEach(e=>EPR.forEach((p,i)=>{const t=new Date(e.d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+i);EDAY[t.toISOString().slice(0,10)]={p,t:EDN[i]+' أيام عيد '+e.n+(e.sure?'':' (متوقع)')}}));
+const priceOf=k=>{if(EDAY[k])return EDAY[k].p;const w=new Date(k+'T00:00:00Z').getUTCDay();return w===5?1500:w===4?1300:1200};
 const drawCal=()=>{
   $('mTitle').textContent=MONTHS[vm]+' '+vy;$('hTitle').textContent=hijri(vy,vm);
   const idx=vy*12+vm;$('prev').disabled=idx<=(+tp[0])*12+(tp[1]-1);$('next').disabled=idx>=maxIdx;
   const first=new Date(Date.UTC(vy,vm,1)).getUTCDay(),n=new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
   let h='';for(let i=0;i<first;i++)h+='<div class="day e"></div>';
   for(let d=1;d<=n;d++){const k=`${vy}-${pad(vm+1)}-${pad(d)}`,s=st(k);const sel=from&&k>=from&&k<=to;
-    h+=`<button class="day ${s}${k===today?' today':''}${sel?' sel':''}" data-k="${k}" ${s==='past'?'disabled':''} aria-label="${pretty(k)} ${s==='bk'?'محجوز':s==='av'?'متاح':''}"><span>${d}</span><i></i></button>`;}
+    h+=`<button class="day ${s}${k===today?' today':''}${sel?' sel':''}${EDAY[k]&&s!=='past'?' eidd':''}" data-k="${k}" ${s==='past'?'disabled':''} aria-label="${pretty(k)} ${s==='bk'?'محجوز':s==='av'?'متاح':''}${EDAY[k]?'، '+EDAY[k].t:''}"><span>${d}</span>${EDAY[k]&&s!=='past'?'<em>عيد</em>':'<i></i>'}</button>`;}
   $('days').innerHTML=h;
 };
 const span=(a,b)=>{const o=[];for(let k=a;k<=b;k=add(k,1))o.push(k);return o};
+const priceSum=sp=>sp.reduce((a,k)=>a+priceOf(k),0);
 const msg=(k,t)=>{const m=$('msg');m.className='msg show '+k;m.textContent=t};
 const drawBook=()=>{
   if(!from){$('inD').textContent='اختر من التقويم';$('inT').textContent='';$('outD').textContent='—';$('outT').textContent='';$('clear').classList.add('hidden');return}
   $('inD').textContent=pretty(from);$('inT').textContent='الساعة 1 ظهراً';
   $('outD').textContent=pretty(add(to,1));$('outT').textContent='الساعة 2 فجراً';$('clear').classList.remove('hidden');
-  const n=span(from,to).length;msg('ok',(n===1?'يوم واحد متاح':'الأيام الـ'+n+' متاحة')+'. اكتب اسمك وجوالك ثم أرسل الطلب عبر واتساب.');
+  const sp=span(from,to),n=sp.length,ed=sp.filter(k=>EDAY[k]);msg('ok',(n===1?'اليوم متاح':'الأيام الـ'+n+' متاحة')+'. السعر: '+priceSum(sp)+' ريال'+(ed.length?'، ويشمل '+ed.map(k=>EDAY[k].t).join('، '):'')+'. اكتب اسمك وجوالك ثم أرسل الطلب عبر واتساب.');
 };
 $('days').addEventListener('click',e=>{
   const b=e.target.closest('.day');if(!b||!b.dataset.k)return;const k=b.dataset.k,s=st(k);
@@ -630,7 +639,7 @@ $('clear').addEventListener('click',()=>{from=to=null;$('msg').className='msg';d
 $('prev').addEventListener('click',()=>{vm--;if(vm<0){vm=11;vy--}drawCal()});
 $('next').addEventListener('click',()=>{vm++;if(vm>11){vm=0;vy++}drawCal()});
 const WA='966537145298';
-const waLink=()=>{const n=span(from,to).length;const lines=['السلام عليكم، أبي أحجز شاليه سار','الوصول: '+pretty(from)+' الساعة 1 ظهراً','المغادرة: '+pretty(add(to,1))+' الساعة 2 فجراً','عدد الأيام: '+n,'الاسم: '+$('gName').value.trim(),'الجوال: '+$('gPhone').value.trim()];const nt=$('gNotes').value.trim();if(nt)lines.push('ملاحظات: '+nt);return 'https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'))};
+const waLink=()=>{const n=span(from,to).length;const lines=['السلام عليكم، أبي أحجز شاليه سار','الوصول: '+pretty(from)+' الساعة 1 ظهراً','المغادرة: '+pretty(add(to,1))+' الساعة 2 فجراً','عدد الأيام: '+n,'السعر: '+priceSum(span(from,to))+' ريال',...span(from,to).filter(k=>EDAY[k]).map(k=>'• '+pretty(k)+': '+EDAY[k].t+' = '+EDAY[k].p+' ريال'),'الاسم: '+$('gName').value.trim(),'الجوال: '+$('gPhone').value.trim()];const nt=$('gNotes').value.trim();if(nt)lines.push('ملاحظات: '+nt);return 'https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'))};
 $('send').addEventListener('click',e=>{if(!from||$('send').getAttribute('aria-disabled')==='true'){e.preventDefault();return}$('send').href=waLink()});
 const upd=()=>{const ok=from&&$('gName').value.trim().length>1&&/^(05\d{8}|\+?9665\d{8})$/.test($('gPhone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\s/g,''));$('send').setAttribute('aria-disabled',ok?'false':'true')};
 ['gName','gPhone'].forEach(i=>$(i).addEventListener('input',upd));
