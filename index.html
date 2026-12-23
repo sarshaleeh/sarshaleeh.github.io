@@ -279,8 +279,30 @@ footer p{margin:4px 0;font-size:14px}
 .warn svg{flex:none;color:var(--bad)}
 .warn b{color:var(--bad)}
 </style>
+<script>
+/* صفحة «قريبًا»: تختفي وحدها 1 يناير 2027 الساعة 12:00 صباحًا بتوقيت الرياض. للمعاينة قبلها: ?ahl */
+(function(){var t=Date.parse('2027-01-01T00:00:00+03:00'),left=t-Date.now();
+if(left<=0||new URLSearchParams(location.search).has('ahl'))return;
+document.documentElement.classList.add('soon');
+var end=setInterval(function(){if(Date.now()>=t){clearInterval(end);location.reload()}},15000)})();
+</script>
+<style>
+#soon{display:none}
+html.soon{background:#FDF3F8;color-scheme:light}
+html.soon body{margin:0;background:#FDF3F8;overflow:hidden}
+html.soon body>*:not(#soon){display:none!important}
+html.soon #soon{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px;box-sizing:border-box;text-align:center;font-family:Alexandria,sans-serif;font-weight:300;color:#1C0E1B;background:radial-gradient(circle at 50% 38%,#FFFFFF 0,rgba(255,255,255,0) 55%),linear-gradient(180deg,#FDF3F8,#F9E4EF)}
+#soon svg{width:min(88vw,46vh,440px);height:auto;overflow:visible}
+#soon h1{margin:3.2vh 0 0;font:inherit;font-size:clamp(46px,13vw,76px);line-height:1.35;letter-spacing:0}
+#soon .d{margin:4px 0 0;font-size:clamp(19px,5.2vw,26px);color:#C31580}
+#soon .n{margin:5vh 0 0;font-size:16px;color:#7A2A70}
+#soon .sp{transform:rotate(var(--a));animation:sbloom 7s ease-in-out infinite alternate}
+@keyframes sbloom{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+@media (prefers-reduced-motion:reduce){#soon .sp{animation:none}}
+</style>
 </head>
 <body>
+<main id="soon"><svg viewBox="-390 -510 780 570" aria-hidden="true"><defs><linearGradient id="sa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C31580"/><stop offset="1" stop-color="#F6A9CF"/></linearGradient><linearGradient id="sb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9A2280"/><stop offset="1" stop-color="#EBA0CB"/></linearGradient><linearGradient id="ss" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F3B9D7"/><stop offset="1" stop-color="#FBE3EF"/></linearGradient></defs><ellipse rx="150" ry="20" cy="4" fill="none" stroke="#E58BBE" stroke-width="2.5" opacity="0.6"/><ellipse rx="260" ry="34" cy="4" fill="none" stroke="#E58BBE" stroke-width="2.5" opacity="0.35"/><ellipse rx="380" ry="49" cy="4" fill="none" stroke="#E58BBE" stroke-width="2.5" opacity="0.18"/><g class="sp" style="--a:-15deg;--b:-24deg"><path d="M0 0A256 256 0 0 1 0 -400A256 256 0 0 1 0 0Z" fill="url(#ss)" opacity="0.95"/></g><g class="sp" style="--a:15deg;--b:24deg"><path d="M0 0A256 256 0 0 1 0 -400A256 256 0 0 1 0 0Z" fill="url(#ss)" opacity="0.95"/></g><g class="sp" style="--a:-8deg;--b:-15deg"><path d="M0 0A321 321 0 0 1 0 -450A321 321 0 0 1 0 0Z" fill="url(#sb)" opacity="0.8"/></g><g class="sp" style="--a:8deg;--b:15deg"><path d="M0 0A321 321 0 0 1 0 -450A321 321 0 0 1 0 0Z" fill="url(#sb)" opacity="0.8"/></g><g class="sp" style="--a:0deg;--b:0deg"><path d="M0 0A386 386 0 0 1 0 -500A386 386 0 0 1 0 0Z" fill="url(#sa)" opacity="0.92"/></g></svg><h1>قريبًا</h1><p class="d">1 يناير</p><p class="n">شاليه سار</p></main>
 
 <div class="pbar" role="navigation" aria-label="المعاينة">
   <span>نسخة معاينة للتصميم</span>
