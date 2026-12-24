@@ -129,6 +129,24 @@ img,svg,video{display:block}
 <div class="w more"><button class="txt" data-v="tour">الجولة الكاملة بالفيديو</button><button class="txt" data-v="all">كل الصور</button></div></section>
 
 <style>
+#size{padding:clamp(80px,10vw,150px) 0;background:linear-gradient(180deg,#FFFAFD,#FDF1F7)}
+#size h2{font-size:clamp(38px,5vw,64px)}
+#size h2 b{white-space:nowrap;font-weight:200;font-size:1.42em;line-height:1;color:var(--rose);display:block}
+#size .w{display:grid;grid-template-columns:1fr 1.55fr;gap:clamp(30px,5vw,80px);align-items:center}
+@media(max-width:800px){#size .w{grid-template-columns:1fr}}
+.pln{display:grid;grid-template-columns:11fr 9fr;gap:clamp(8px,1vw,14px);}
+.pln div{color:#fff;display:flex;flex-direction:column;justify-content:end;padding:clamp(16px,3vw,40px);line-height:1.4}
+.pln .hl{grid-column:1/3;aspect-ratio:20/6.4;background:linear-gradient(100deg,#B01275,#D9489A);border-radius:0 min(12vw,96px) 0 min(12vw,96px)}
+.pln .mj{aspect-ratio:11/7.4;background:linear-gradient(100deg,#86267B,#C24E9E);border-radius:0 min(12vw,96px) 0 min(12vw,96px)}
+.pln .pl2{background:linear-gradient(100deg,#1C6591,#2F8CB0);border-radius:min(12vw,96px) 0 min(12vw,96px) 0;aspect-ratio:9/5.4;align-self:start}
+.pln strong{font-weight:300;font-size:clamp(21px,2.7vw,36px)}.pln span{font-size:clamp(14px,1.5vw,19px);font-weight:300}
+.pln .pl2{text-align:start;padding-inline-start:clamp(26px,5vw,70px)}
+</style>
+<section id="size"><div class="w"><div><h2><b>2250 متر</b>كلها لك</h2><p class="sub">قسم واحد مفتوح، بدون فاصل ولا ساتر.</p>
+<p class="sub dep">عمق المسبح من نص متر إلى مترين، ومعه مروش ودورة مياه.</p></div>
+<div class="pln"><div class="hl"><strong>الصالة</strong><span>20×6 متر، جلسة وطاولة طعام</span></div><div class="mj"><strong>المجلس</strong><span>11×7 متر</span></div><div class="pl2"><strong>المسبح</strong><span>9×5 متر</span></div></div></div></section>
+
+<style>
 #hours{padding:clamp(80px,10vw,150px) 0;background:linear-gradient(270deg,#FDEFF6,#EDE0F3)}
 #hours .w{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
 #hours svg{width:100%;height:auto;overflow:visible}
@@ -139,7 +157,7 @@ img,svg,video{display:block}
 @media(max-width:800px){#hours .w{grid-template-columns:1fr}}
 </style>
 <section id="hours"><div class="w"><svg id="arc" viewBox="40 170 1000 750" role="img" aria-label="13 ساعة، من 1 ظهرًا إلى 2 فجرًا"></svg>
-<div><h2>يومك أطول في سار</h2><ul class="facts" id="facts"><li>يوسع أكثر من 50 شخص</li><li>غرفتين نوم، وحدة بسرير مزدوج ووحدة بسريرين</li><li>مجلسين وصالة، ومطبخ مفتوح</li><li>حديقة وجلسة خارجية وألعاب أطفال</li></ul></div></div></section>
+<div><h2>يومك أطول في سار</h2><ul class="facts" id="facts"><li>يوسع أكثر من 50 شخص</li><li>جناح بغرفتين نوم وجلسة ودورة مياه</li><li>مطبخ مجهز بأدواته</li><li>جلسة خارجية ومكان للشواء وألعاب أطفال</li><li>دورة مياه ومغاسل خارجية</li></ul></div></div></section>
 
 <style>
 #prices{padding:clamp(80px,10vw,150px) 0;text-align:center;background:linear-gradient(180deg,#FDF3F8,#FBE9F2)}
@@ -159,6 +177,16 @@ img,svg,video{display:block}
 <section id="prices"><div class="w"><h2>سعر يومك</h2><p class="sub">من 1 ظهرًا إلى 2 فجرًا</p>
 <div class="pr" id="pr"></div>
 <div class="eid"><h3>أيام العيد</h3><div class="er" id="er"></div><p class="fine">لعيدي الفطر والأضحى. التواريخ في التقويم متوقعة، وتُعتمد حسب الإعلان الرسمي.</p></div></div></section>
+
+<style>
+#know{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(180deg,#FBE9F2,#FFFAFD)}
+#know dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(18px,3vw,40px);margin:clamp(30px,4vw,56px) 0 0}
+#know dt{font-weight:300;font-size:clamp(23px,2.5vw,33px);line-height:1.4}
+#know dd{margin:6px 0 0;color:var(--mute);font-weight:300;line-height:1.7}
+#know dl>div>svg{width:16px;height:32px;margin-bottom:12px}
+@media(max-width:800px){#know dl{grid-template-columns:1fr 1fr}}
+</style>
+<section id="know"><div class="w"><h2>قبل ما تحجز</h2><dl id="kn"></dl></div></section>
 
 <style>
 #days{padding:clamp(80px,10vw,150px) 0;background:#FFFAFD}
@@ -283,13 +311,13 @@ size();if(!open)setTimeout(()=>{open=1;$('pets').querySelectorAll('.p').forEach(
 /* الأماكن */
 const ph=(f,t)=>({f,t}),V=c=>(+c.slice(0,2)<5?'1':'2')+'/clips/'+c;
 const PL=[
-['المسبح','داخلي ومدفّأ، صيف وشتاء.','10-pool-wide','44% 60%','07-pool',[ph('10-pool-wide','المسبح'),ph('11-pool','المسبح'),ph('12-pool-side','المسبح من الجهة الثانية')]],
+['المسبح','9×5 متر، مغطى ومدفّأ.','10-pool-wide','44% 60%','07-pool',[ph('10-pool-wide','المسبح'),ph('11-pool','المسبح'),ph('12-pool-side','المسبح من الجهة الثانية')]],
 ['الحديقة','ثيل طبيعي ونخيل وممرات ظل.','05-garden','30% 50%','02-garden',[ph('05-garden','الحديقة وواجهة المبنى'),ph('26-garden-wide','الحديقة'),ph('06-arch','ممر الحديقة'),ph('07-passage','ممر مظلل بالأشجار')]],
 ['الجلسة الخارجية','كنب تحت مظلة، جنب الحديقة.','08-seating','42% 50%','',[ph('08-seating','الجلسة الخارجية'),ph('25-seating-arch','من جهة الحديقة')]],
-['المجالس','مجلس كبير بشاشة، ومجلس ثاني أصغر.','28-majlis-side','62% 50%','05-majlis',[ph('13-majlis','المجلس الكبير'),ph('14-majlis-view','المجلس الكبير'),ph('28-majlis-side','جلسة المجلس الكبير'),ph('16-small-majlis','المجلس الثاني')]],
-['الصالة','واسعة، ومفتوحة على الحديقة.','15-hall','30% 50%','04-hall',[ph('15-hall','الصالة'),ph('27-hall-wide','الصالة كاملة'),ph('17-dining-hall','الصالة وطاولة الطعام')]],
-['الطعام والمطبخ','طاولة كبيرة ومطبخ مفتوح.','18-dining','42% 50%','06-dining-kitchen',[ph('18-dining','طاولة الطعام'),ph('29-dining-kitchen','طاولة الطعام والمطبخ'),ph('20-kitchen-far','المطبخ'),ph('19-kitchen-bar','كاونتر المطبخ')]],
-['غرف النوم','سرير مزدوج في وحدة، وسريرين في الثانية.','22-bedroom-master','50% 50%','08-bedrooms',[ph('22-bedroom-master','غرفة بسرير مزدوج'),ph('21-bedroom-twin','غرفة بسريرين'),ph('23-washbasins','المغاسل'),ph('24-bathroom','دورة مياه')]],
+['المجلس','11×7 متر، وفيه شاشة.','28-majlis-side','62% 50%','05-majlis',[ph('13-majlis','المجلس الكبير'),ph('14-majlis-view','المجلس الكبير'),ph('28-majlis-side','جلسة المجلس الكبير')]],
+['الصالة','20×6 متر، بإطلالة على الحديقة.','15-hall','30% 50%','04-hall',[ph('15-hall','الصالة'),ph('27-hall-wide','الصالة كاملة'),ph('17-dining-hall','الصالة وطاولة الطعام')]],
+['الطعام والمطبخ','طاولة كبيرة، ومطبخ مجهز بأدواته.','18-dining','42% 50%','06-dining-kitchen',[ph('18-dining','طاولة الطعام'),ph('29-dining-kitchen','طاولة الطعام والمطبخ'),ph('20-kitchen-far','المطبخ'),ph('19-kitchen-bar','كاونتر المطبخ')]],
+['جناح النوم','غرفة رئيسية، وغرفة بسريرين، وجلسة.','22-bedroom-master','50% 50%','08-bedrooms',[ph('22-bedroom-master','غرفة بسرير مزدوج'),ph('21-bedroom-twin','غرفة بسريرين'),ph('16-small-majlis','الجلسة الصغيرة'),ph('23-washbasins','المغاسل'),ph('24-bathroom','دورة مياه')]],
 ['ألعاب الأطفال','زحاليق على عشب صناعي.','09-playground','62% 50%','03-playground',[ph('09-playground','ألعاب الأطفال')]],
 ['المدخل والمواقف','باب واسع، ومواقف مظللة داخل السور.','02-entrance','72% 50%','01-entrance',[ph('02-entrance','المدخل'),ph('03-parking','المواقف المظللة'),ph('04-facade','مدخل المبنى'),ph('01-aerial','الشاليه من فوق')]]];
 $('rail').innerHTML=PL.map((x,i)=>`<button class="pl" data-v="${i}"><div class="im"><img src="4/photos/${x[2]}${i?'-s':''}.jpg" alt="" loading="lazy" style="object-position:${x[3]}">${x[4]?'<small><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>مقطع</small>':''}</div><h3>${x[0]}</h3><p>${x[1]}</p></button>`).join('');
@@ -317,17 +345,20 @@ const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t
 const STOP=['F9B9D6','EE8ABD','E2409F','B82F8F','7F2B7C','4A2A63'];
 let h='';for(let i=0;i<13;i++){const t=i/12*5,k=Math.min(4,t|0);h+=`<path d="${lens(262,50)}" transform="translate(540 740) rotate(${90-i*15}) translate(0 -232)" fill="${mix(STOP[k],STOP[k+1],t-k)}" opacity=".9"/>`}
 $('arc').innerHTML=h+'<text x="540" y="700" font-size="210" font-weight="200" fill="#1C0E1B">13</text><text x="540" y="772" font-size="46" font-weight="300" fill="#5E1F56">ساعة لك</text><circle cx="905" cy="838" r="14" fill="#EE8ABD"/><path d="M186 826a17 17 0 1 0 5 25a15 15 0 0 1-5-25z" fill="#4A2A63"/><g font-size="36" font-weight="300" fill="#5E1F56"><text x="905" y="908">1 ظهرًا</text><text x="176" y="908">2 فجرًا</text></g>';
-document.querySelectorAll('#facts li').forEach((l,i)=>l.insertAdjacentHTML('afterbegin',`<svg viewBox="-12 -50 24 50" aria-hidden="true"><path d="${lens(50,11)}" fill="url(#${'abca'[i]})"/></svg>`));
+document.querySelectorAll('#facts li').forEach((l,i)=>l.insertAdjacentHTML('afterbegin',`<svg viewBox="-12 -50 24 50" aria-hidden="true"><path d="${lens(50,11)}" fill="url(#${'abcab'[i]})"/></svg>`));
 
 /* الأسعار */
 const pet=(L,w,f)=>`<svg class="l" viewBox="${-w} ${-L} ${2*w} ${L}" aria-hidden="true"><path d="${lens(L,w)}" fill="url(#${f})" opacity=".92"/></svg>`;
 $('pr').innerHTML=[['من السبت إلى الأربعاء',1200,470,'a'],['الخميس',1300,510,'b'],['الجمعة',1500,590,'c']].map(([t,p,L,f])=>`<figure>${pet(L,128,f)}<b>${p}${RS}</b><figcaption>${t}</figcaption></figure>`).join('');
 $('er').innerHTML=[['الأول',5000],['الثاني',4000],['الثالث',3500],['الرابع',3000],['الخامس',2000]].map(([t,p],i)=>`<div>${pet(p/25,p/25*.27,'cbbaa'[i]).replace('class="l"',`class="l" style="width:${p/50}%"`)}<b>${p}</b><span>${t}</span></div>`).join('');
 
+/* قبل ما تحجز */
+$('kn').innerHTML=[['للعوائل فقط','يوسع أكثر من 50 شخص.'],['العربون','500 ريال، ويرجع لك إذا ألغيت.'],['التأمين','500 ريال.'],['الأوقات','الدخول 1 ظهرًا، والخروج 2 فجرًا.'],['المبيت','متاح إذا استأجرت يومين متتاليين أو أكثر.'],['الشواء','فيه مكان مخصص له.'],['الواي فاي','غير متوفر.'],['الحيوانات','ممنوع إدخالها.']].map((x,i)=>`<div><svg viewBox="-12 -50 24 50" aria-hidden="true"><path d="${lens(50,11)}" fill="url(#${'abc'[i%3]})"/></svg><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+
 /* الخطوات */
 const stem=(y)=>`<path d="M0 0C9 ${-y*.35} -8 ${-y*.7} 0 ${-y}" fill="none" stroke="#C98BC0" stroke-width="4" stroke-linecap="round"/>`;
 const FL=['<circle cy="-16" r="26" fill="#F28FC1" opacity=".3"/><circle cy="-16" r="14" fill="#D4158C"/>',stem(80)+P(0,-76,0,84,20,'a',.95),stem(110)+P(0,-106,-24,96,22,'b',.9)+P(0,-106,24,96,22,'b',.9)+P(0,-106,0,96,22,'a',.9),stem(125)+[[-51,'f',88],[51,'f',88],[-17,'f',94],[17,'f',94],[-68,'c',84],[68,'c',84],[-34,'b',92],[34,'b',92],[0,'a',98]].map(([a,f,l])=>P(0,-120,a,l,l*.2,f,.9)).join('')];
-$('st').innerHTML=[['اختر يومك','من التقويم، وأرسل الطلب بالواتساب.'],['حوّل المبلغ','بعد ما نأكد لك التوفر. الدفع بالتحويل البنكي فقط.'],['أرسل بياناتك','اسمك الثلاثي ورقم الهوية.'],['استلم عقدك','نرسل لك صورة العقد بالواتساب.']].map((x,i)=>`<li><svg viewBox="-85 -225 170 226" aria-hidden="true">${FL[i]}</svg><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('');
+$('st').innerHTML=[['اختر يومك','من التقويم، وأرسل الطلب بالواتساب.'],['حوّل المبلغ','العربون 500 ريال أو كامل المبلغ، بعد ما نأكد لك التوفر. بالتحويل البنكي فقط.'],['أرسل بياناتك','اسمك الثلاثي ورقم الهوية.'],['استلم عقدك','نرسل لك صورة العقد بالواتساب.']].map((x,i)=>`<li><svg viewBox="-85 -225 170 226" aria-hidden="true">${FL[i]}</svg><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('');
 
 /* الخاتمة */
 const endD=()=>{const s=$('endp'),w=s.clientWidth,hh=s.clientHeight,L=Math.min(w*.92,hh*.98),x=w/2,y=hh+L*.08;s.innerHTML=[[-51,'f',.84,.25],[51,'f',.84,.25],[-17,'f',.95,.25],[17,'f',.95,.25],[-68,'c',.82,.85],[68,'c',.82,.85],[-34,'b',.93,.85],[34,'b',.93,.85],[0,'a',1,.95]].map(([a,f,l,o])=>P(x,y,a,L*l,L*.2*l,f,o)).join('')};
@@ -363,7 +394,7 @@ const drawBook=()=>{
   $('form').hidden=!from;
   if(!from){$('when').innerHTML='اختر يوم من التقويم<small>ويطلع لك السعر هنا.</small>';return}
   const s=span(from,to),n=s.length,ed=s.filter(k=>EDAY[k]);
-  $('when').innerHTML=`${pretty(from)}${n>1?' إلى '+pretty(to):''}<small>الدخول 1 ظهرًا، والخروج 2 فجر ${pretty(add(to,1))}</small>${ed.length?`<small>${ed.map(k=>EDAY[k].t).join('، ')}</small>`:''}<div class="tot">${sum(s)}${RS}</div>`;
+  $('when').innerHTML=`${pretty(from)}${n>1?' إلى '+pretty(to):''}<small>الدخول 1 ظهرًا، والخروج 2 فجر ${pretty(add(to,1))}</small>${ed.length?`<small>${ed.map(k=>EDAY[k].t).join('، ')}</small>`:''}<div class="tot">${sum(s)}${RS}</div><small>${n>1?'ويشمل المبيت. ':''}العربون 500 ريال، والتأمين 500 ريال.</small>`;
 };
 const digits=v=>v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\s-]/g,'');
 const ready=()=>from&&$('gName').value.trim().length>1&&/^(05\d{8}|(\+|00)?9665\d{8})$/.test(digits($('gPhone').value));
