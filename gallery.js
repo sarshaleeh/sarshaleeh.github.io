@@ -1,6 +1,6 @@
 import { $, reduced } from './util.js';
 
-const IMG = 'assets/img/', VID = 'assets/video/', SIZES = [480, 800, 1200, 1600];
+const IMG = '', VID = '', SIZES = [480, 800, 1200, 1600];
 const srcset = f => SIZES.map(w => `${IMG}${f}-${w}.webp ${w}w`).join(', ');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -102,7 +102,7 @@ export const initGallery = async () => {
     else { const p = data.photos.find(x => x.file === b.dataset.photo), l = data.photos.filter(x => x.category === p?.category); if (p) openViewer(l, l.indexOf(p), b); }
   });
   try {
-    const r = await fetch('data/gallery.json'); if (!r.ok) throw 0; data = await r.json();
+    const r = await fetch('gallery.json'); if (!r.ok) throw 0; data = await r.json();
   } catch { $('galGrid').innerHTML = '<p class="empty">تعذر تحميل الصور. حدّثوا الصفحة وجربوا مرة ثانية.</p>'; return; }
   const tabs = [['all', 'الكل', data.photos.length], ...data.categories.map(c => [c.id, c.name, data.photos.filter(p => p.category === c.id).length]), ['video', 'المقاطع', data.videos.length]];
   $('galTabs').innerHTML = tabs.map(([id, n, c]) => `<button type="button" role="tab" data-id="${id}" aria-controls="galGrid">${esc(n)}<small>${c}</small></button>`).join('');
