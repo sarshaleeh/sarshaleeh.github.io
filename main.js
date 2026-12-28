@@ -37,7 +37,7 @@ if (!reduced) {
 
 /* نسخ بيانات التحويل ورابط الموقع */
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  toast(await copy(b.dataset.copy) ? 'تم النسخ' : 'ما قدرنا ننسخه، انسخوه يدويًا');
+  toast(await copy(b.dataset.copy) ? 'تم النسخ' : 'ما قدرنا ننسخه، انسخه يدويًا');
 }));
 
 initCalendar();

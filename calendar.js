@@ -59,7 +59,7 @@ export const refresh = () => busy ??= (async () => {
   if (!data) { booked = null; verifiedAt = 0; draw(); return false; }
   booked = new Set(data.booked); checkedOn = data.checked; verifiedAt = Date.now();
   if (from && range(from, to).some(k => stateOf(k) !== 'free')) {
-    from = to = null; toast('اليوم اللي اخترتوه انحجز، اختاروا يومًا ثانيًا');
+    from = to = null; toast('اليوم المختار انحجز، اختر يومًا ثانيًا');
   }
   draw(); return true;
 })();
@@ -76,7 +76,7 @@ const drawGrid = () => {
     const k = `${y}-${pad(m + 1)}-${pad(d)}`, s = stateOf(k), sel = from && k >= from && k <= to, eid = EID[k] && s === 'free';
     const cls = ['day', s, sel && 'sel', k === today && 'today', eid && 'eid'].filter(Boolean).join(' ');
     const note = sel ? '' : k === today ? 'اليوم' : eid ? 'عيد' : s === 'booked' ? 'محجوز' : '';
-    h += `<button type="button" class="${cls}" data-k="${k}"${s === 'free' ? '' : s === 'booked' ? ' aria-disabled="true"' : ' disabled'}${sel ? ' aria-pressed="true"' : ''} aria-label="${pretty(k)}، ${sel ? 'اخترتوه' : WORD[s]}${k === today ? '، اليوم' : ''}${EID[k] ? '، ' + EID[k].label : ''}"><b>${d}</b>${note ? `<i>${note}</i>` : ''}</button>`;
+    h += `<button type="button" class="${cls}" data-k="${k}"${s === 'free' ? '' : s === 'booked' ? ' aria-disabled="true"' : ' disabled'}${sel ? ' aria-pressed="true"' : ''} aria-label="${pretty(k)}، ${sel ? 'مختار' : WORD[s]}${k === today ? '، اليوم' : ''}${EID[k] ? '، ' + EID[k].label : ''}"><b>${d}</b>${note ? `<i>${note}</i>` : ''}</button>`;
   }
   $('calGrid').innerHTML = h;
 };
@@ -85,7 +85,7 @@ const drawStatus = () => {
   box.dataset.state = busy && !booked ? 'loading' : err ? 'error' : 'ok';
   $('calError').hidden = !err;
   $('calUpdated').textContent = !booked ? '' : window.SAR_PREVIEW
-    ? `نسخة معاينة: الأيام من تقويمكم بتاريخ ${+checkedOn.slice(8)} ${MONTHS[checkedOn.slice(5, 7) - 1]}`
+    ? `نسخة معاينة: الأيام من التقويم بتاريخ ${+checkedOn.slice(8)} ${MONTHS[checkedOn.slice(5, 7) - 1]}`
     : 'محدّث من جدول الحجوزات';
 };
 /* بعد 6 مساءً ما نقترح اليوم نفسه، لأن وقت الدخول راح */
@@ -97,7 +97,7 @@ const drawNearest = () => {
 };
 const message = () => {
   const s = range(from, to), eid = s.filter(k => EID[k]), name = $('fName').value.trim(), note = $('fNote').value.trim();
-  return ['السلام عليكم، نبي نحجز شاليه سار', '', `الدخول: ${pretty(from)}، الساعة 1 ظهرًا`, `الخروج: ${pretty(add(to, 1))}، الساعة 2 فجرًا`,
+  return ['السلام عليكم، أبي أحجز شاليه سار', '', `الدخول: ${pretty(from)}، الساعة 1 ظهرًا`, `الخروج: ${pretty(add(to, 1))}، الساعة 2 فجرًا`,
     s.length > 1 ? `عدد الأيام: ${s.length}` : null, `السعر: ${money(total(s))} ريال`,
     ...eid.map(k => `• ${pretty(k)}: ${EID[k].label}، ${EID[k].price} ريال`),
     name ? `الاسم: ${name}` : null, note ? `ملاحظات: ${note}` : null].filter(x => x !== null).join('\n');
@@ -176,8 +176,8 @@ export const initCalendar = () => {
     if (fresh()) return;
     e.preventDefault(); const p = refresh(); drawSend();
     const ok = await p;
-    if (!ok) { toast('ما قدرنا نتأكد من التوفر، حاولوا مرة ثانية'); drawBook(); }
-    else if (from) toast('اليوم متاح، اضغطوا الزر مرة ثانية لفتح الواتساب');
+    if (!ok) { toast('ما قدرنا نتأكد من التوفر، حاول مرة ثانية'); drawBook(); }
+    else if (from) toast('اليوم متاح، اضغط الزر مرة ثانية لفتح الواتساب');
   });
   /* نجدد التحقق بهدوء ما دام فيه يوم مختار والصفحة مفتوحة */
   setInterval(() => { if (from && !document.hidden && Date.now() - verifiedAt > 60e3) refresh(); }, 15e3);

@@ -103,7 +103,7 @@ export const initGallery = async () => {
   });
   try {
     const r = await fetch('gallery.json'); if (!r.ok) throw 0; data = await r.json();
-  } catch { $('galGrid').innerHTML = '<p class="empty">تعذر تحميل الصور. حدّثوا الصفحة وجربوا مرة ثانية.</p>'; return; }
+  } catch { $('galGrid').innerHTML = '<p class="empty">تعذر تحميل الصور. حدّث الصفحة وجرّب مرة ثانية.</p>'; return; }
   const tabs = [['all', 'الكل', data.photos.length], ...data.categories.map(c => [c.id, c.name, data.photos.filter(p => p.category === c.id).length]), ['video', 'المقاطع', data.videos.length]];
   $('galTabs').innerHTML = tabs.map(([id, n, c]) => `<button type="button" role="tab" data-id="${id}" aria-controls="galGrid">${esc(n)}<small>${c}</small></button>`).join('');
   $('galTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.id); });
