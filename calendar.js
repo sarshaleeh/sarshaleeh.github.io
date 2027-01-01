@@ -1,4 +1,4 @@
-import { WHATSAPP, BOOKED_SOURCES, PRICES, EIDS, EID_PRICES, DEPOSIT, INSURANCE, MAX_DAYS, MONTHS_AHEAD } from './config.js';
+import { WHATSAPP, BOOKED_SOURCES, PRICES, EIDS, EID_PRICES, INSURANCE, MAX_DAYS, MONTHS_AHEAD } from './config.js';
 import { $, toast, reduced } from './util.js';
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -114,7 +114,7 @@ const drawBook = () => {
   if (!from) return;
   const s = range(from, to), eid = s.filter(k => EID[k]);
   $('bWhen').textContent = s.length > 1 ? `${pretty(from)} إلى ${pretty(to)}` : pretty(from);
-  $('bTimes').innerHTML = `<div><dt>الدخول</dt><dd>${pretty(from)}، 1 ظهرًا</dd></div><div><dt>الخروج</dt><dd>${pretty(add(to, 1))}، 2 فجرًا</dd></div>${s.length > 1 ? `<div><dt>المدة</dt><dd>${s.length} أيام، وتشمل المبيت</dd></div>`.replace('2 أيام', 'يومان') : ''}${eid.length ? `<div><dt>العيد</dt><dd>${eid.map(k => EID[k].label).join('، ')}</dd></div>` : ''}<div><dt>العربون</dt><dd>${DEPOSIT} ريال</dd></div><div><dt>التأمين</dt><dd>${INSURANCE} ريال</dd></div>`;
+  $('bTimes').innerHTML = `<div><dt>الدخول</dt><dd>${pretty(from)}، 1 ظهرًا</dd></div><div><dt>الخروج</dt><dd>${pretty(add(to, 1))}، 2 فجرًا</dd></div>${s.length > 1 ? `<div><dt>المدة</dt><dd>${s.length} أيام، وتشمل المبيت</dd></div>`.replace('2 أيام', 'يومان') : ''}${eid.length ? `<div><dt>العيد</dt><dd>${eid.map(k => EID[k].label).join('، ')}</dd></div>` : ''}<div><dt>التأمين</dt><dd>${INSURANCE} ريال، يُدفع قبل الدخول</dd></div>`;
   $('bTotal').innerHTML = money(total(s)) + RIYAL;
   $('dockDate').textContent = s.length > 1 ? `${+from.slice(8)} إلى ${+to.slice(8)} ${MONTHS[to.slice(5, 7) - 1]}` : pretty(from);
   $('dockPrice').innerHTML = money(total(s)) + RIYAL;
