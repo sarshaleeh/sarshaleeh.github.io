@@ -1,5 +1,5 @@
 import { WHATSAPP, BOOKED_SOURCES, PRICES, EIDS, EID_PRICES, INSURANCE, MAX_DAYS, MONTHS_AHEAD } from './config.js';
-import { $, toast, reduced } from './util.js';
+import { $, copy, toast, reduced } from './util.js';
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -102,16 +102,21 @@ const message = () => {
     ...eid.map(k => `• ${pretty(k)}: ${EID[k].label}، ${EID[k].price} ريال`),
     name ? `الاسم: ${name}` : null, note ? `ملاحظات: ${note}` : null].filter(x => x !== null).join('\n');
 };
+/* زر الواتساب في الشريط السفلي: استفسار عام، وإذا اختار الزائر يومًا يحمل الطلب نفسه */
+const wa = $('dockWa'), waAsk = wa?.href;
+/* متصفح انستقرام وتيك توك الداخلي: النوافذ الجديدة ما تفتح فيه دائمًا، فنفتح الروابط في نفس الصفحة */
+const IN_APP = /Instagram|FBA[NV]|TikTok|musical_ly|trill|Bytedance|Snapchat/i.test(navigator.userAgent);
 const drawSend = () => {
   if (!from) return;
   const a = $('send'), ok = fresh();
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
+  if (wa) wa.href = a.href;
   $('verify').dataset.state = busy ? 'busy' : ok ? 'ok' : 'wait';
   $('verify').textContent = busy ? 'نتأكد من التوفر…' : ok ? 'تأكدنا الآن: متاح' : 'نتأكد من التوفر عند الإرسال';
 };
 const drawBook = () => {
   $('bookEmpty').hidden = !!from; $('bookForm').hidden = !from; document.body.classList.toggle('picked', !!from);
-  if (!from) return;
+  if (!from) { if (wa) wa.href = waAsk; return; }
   const s = range(from, to), eid = s.filter(k => EID[k]);
   $('bWhen').textContent = s.length > 1 ? `${pretty(from)} إلى ${pretty(to)}` : pretty(from);
   $('bTimes').innerHTML = `<div><dt>الدخول</dt><dd>${pretty(from)}، 1 ظهرًا</dd></div><div><dt>الخروج</dt><dd>${pretty(add(to, 1))}، 2 فجرًا</dd></div>${s.length > 1 ? `<div><dt>المدة</dt><dd>${s.length} أيام، وتشمل المبيت</dd></div>`.replace('2 أيام', 'يومان') : ''}${eid.length ? `<div><dt>العيد</dt><dd>${eid.map(k => EID[k].label).join('، ')}</dd></div>` : ''}<div><dt>التأمين</dt><dd>${INSURANCE} ريال، يُدفع قبل الدخول</dd></div>`;
@@ -165,20 +170,26 @@ export const initCalendar = () => {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pick]'); if (!b) return;
     const k = b.dataset.pick; from = to = null; show(k); pick(k);
-    $('days').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    $(matchMedia('(max-width:960px)').matches ? 'bookForm' : 'days').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
   $('calRetry').onclick = async () => { $('calBox').dataset.state = 'loading'; if (!await refresh()) toast('ما زال الاتصال متعذرًا'); };
   $('bClear').onclick = () => { from = to = null; draw(); $('calGrid').querySelector('.free')?.focus({ preventScroll: true }); };
   ['fName', 'fNote'].forEach(i => $(i).addEventListener('input', drawSend));
 
   /* قبل فتح الواتساب: إذا مر وقت على آخر تحقق، نتأكد من جديد */
-  $('send').addEventListener('click', async e => {
-    if (fresh()) return;
+  const send = async e => {
+    if (!from || fresh()) return;
     e.preventDefault(); const p = refresh(); drawSend();
     const ok = await p;
     if (!ok) { toast('ما قدرنا نتأكد من التوفر، حاول مرة ثانية'); drawBook(); }
-    else if (from) toast('اليوم متاح، اضغط الزر مرة ثانية لفتح الواتساب');
-  });
+    else if (from && (IN_APP || !window.open($('send').href, '_blank'))) location.href = $('send').href;
+  };
+  $('send').addEventListener('click', send); wa?.addEventListener('click', send);
+  if (IN_APP) {
+    document.querySelectorAll('a[target="_blank"]').forEach(a => a.removeAttribute('target'));
+    if ($('sendAlt')) $('sendAlt').hidden = false;
+  }
+  $('copyMsg')?.addEventListener('click', async () => toast(await copy(message()) ? 'تم نسخ الطلب' : 'ما قدرنا ننسخه'));
   /* نجدد التحقق بهدوء ما دام فيه يوم مختار والصفحة مفتوحة */
   setInterval(() => { if (from && !document.hidden && Date.now() - verifiedAt > 60e3) refresh(); }, 15e3);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - verifiedAt > 60e3) refresh(); });

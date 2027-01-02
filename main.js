@@ -19,8 +19,13 @@ const dock = () => {
   $('dock').classList.toggle('on', !seen.hero && !seen.foot && !seen.send && (picked || !seen.book));
   $('dockBtn').hash = picked ? '#bookForm' : '#days';
 };
+/* إذا كان الملخص ظاهرًا والزر تحته، «متابعة الحجز» توصل لزر الإرسال نفسه */
+$('dockBtn').addEventListener('click', e => {
+  if (!document.body.classList.contains('picked') || $('bTotal').getBoundingClientRect().top > innerHeight * .6 || $('bTotal').getBoundingClientRect().top < 0) return;
+  e.preventDefault(); $('send').scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+});
 const watch = (id, key, opt) => new IntersectionObserver(e => { seen[key] = e.at(-1).isIntersecting; dock(); }, opt).observe($(id));
-watch('heroCta', 'hero'); watch('bookZone', 'book', { rootMargin: '-25% 0px -25%' }); watch('send', 'send'); watch('foot', 'foot', { rootMargin: '0px 0px -120px' });
+watch('heroCta', 'hero'); watch('bookZone', 'book', { rootMargin: '-25% 0px -25%' }); watch('send', 'send', { rootMargin: '0px 0px -76px' }); watch('foot', 'foot', { rootMargin: '0px 0px -120px' });
 new MutationObserver(dock).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 /* القسم الحالي في القائمة */

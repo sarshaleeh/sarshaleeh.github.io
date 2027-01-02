@@ -47,7 +47,7 @@
   <div class="hero-txt">
     <h1>يومكم يُزهر<br>في سار</h1>
     <p>شاليه خاص للعائلة في الجبيلة، بحديقة واسعة ومسبح داخلي مدفّأ.</p>
-    <div class="cta" id="heroCta"><a class="btn" href="#days">الأيام المتاحة</a><a class="link" href="#about">اكتشف الشاليه</a></div>
+    <div class="cta" id="heroCta"><a class="btn" href="#days">الأيام المتاحة</a><a class="link" href="#about">اكتشف الشاليه</a><a class="link" href="#gallery">الصور</a><a class="link" href="#location">الموقع</a></div>
     <div class="near none"><span>أقرب يوم متاح</span><div data-nearest></div></div>
   </div>
 </section>
@@ -118,10 +118,11 @@
         <div class="fields"><label>الاسم <small>اختياري</small><input id="fName" name="name" autocomplete="given-name" maxlength="40"></label><label>ملاحظة <small>اختياري</small><input id="fNote" name="note" maxlength="120" autocomplete="off"></label></div>
         <a class="btn wa" id="send" href="https://wa.me/966537145298?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%A7%D9%84%D9%8A%D9%87%20%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>أرسل الطلب في الواتساب</a>
         <p class="verify" id="verify" data-state="wait"></p>
+        <p class="alt" id="sendAlt" hidden>ما انفتح الواتساب؟ <button type="button" id="copyMsg">انسخ الطلب</button> وأرسله على <b dir="ltr">0537145298</b></p>
       </div>
     </aside>
   </div>
-  <ol class="steps"><li><b>اختيار اليوم</b><span>من التقويم، ثم إرسال الطلب في الواتساب.</span></li><li><b>تحويل المبلغ</b><span>بعد ما نأكد التوفر، وخلال 4 ساعات حتى لا يُلغى الطلب.</span></li><li><b>إرسال البيانات</b><span>الاسم الثلاثي ورقم الهوية لكتابة العقد.</span></li><li><b>استلام العقد</b><span>يوصل في الواتساب، ويكتمل الحجز.</span></li></ol>
+  <ol class="steps"><li><b>اختيار اليوم</b><span>من التقويم، ثم إرسال الطلب في الواتساب.</span></li><li><b>تحويل المبلغ</b><span>نحدد لك المبلغ في الواتساب وقت التأكيد، والتحويل خلال 4 ساعات حتى لا يُلغى الطلب.</span></li><li><b>إرسال البيانات</b><span>الاسم الثلاثي ورقم الهوية لكتابة العقد.</span></li><li><b>استلام العقد</b><span>يوصل في الواتساب، ويكتمل الحجز.</span></li></ol>
   <details class="bank"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wallet"/></svg><span>بيانات التحويل البنكي</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary><div>
     <img src="bank.webp" alt="مصرف الراجحي" width="144" height="142" loading="lazy">
     <div class="acct"><div><span>الآيبان</span><b dir="ltr">SA87 8000 0319 6080 1018 0806</b><button type="button" data-copy="SA8780000319608010180806" aria-label="نسخ الآيبان"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div><div><span>رقم الحساب</span><b dir="ltr">319000010006080180806</b><button type="button" data-copy="319000010006080180806" aria-label="نسخ رقم الحساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
@@ -147,7 +148,7 @@
   <div class="social"><a href="https://wa.me/966537145298?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%A7%D9%84%D9%8A%D9%87%20%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener" aria-label="واتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a><a href="https://www.instagram.com/sarshaleeh" target="_blank" rel="noopener" aria-label="انستقرام"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg></a><a href="https://www.tiktok.com/@sarshaleeh" target="_blank" rel="noopener" aria-label="تيك توك"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tiktok"/></svg></a></div></div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn" id="dockBtn" href="#days"><span class="d0">الأيام المتاحة</span><span class="d1"><b id="dockDate"></b><b id="dockPrice"></b></span></a><a class="dwa" href="https://wa.me/966537145298?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%A7%D9%84%D9%8A%D9%87%20%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener" aria-label="راسلنا في الواتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
+<div class="dock" id="dock"><a class="btn" id="dockBtn" href="#days"><span class="d0">الأيام المتاحة</span><span class="d1"><span><b id="dockDate"></b><b id="dockPrice"></b></span><em>متابعة الحجز</em></span></a><a class="dwa" id="dockWa" href="https://wa.me/966537145298?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%A7%D9%84%D9%8A%D9%87%20%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener" aria-label="راسلنا في الواتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="lb" id="lightbox" aria-label="عارض الصور">
